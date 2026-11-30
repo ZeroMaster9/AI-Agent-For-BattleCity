@@ -15,18 +15,16 @@ A Python re-creation of the classic Battle City tank game in Jupyter notebooks, 
 
 ## Run it
 
+Requires Python 3.10 or later, pygame 2.x, a screen and a sound device.
+
 ```bash
 pip install pygame
 python tanks.py
 ```
 
-Press Enter at the menu to start. Up and Down choose one or two players, Q quits.
+Press Enter at the menu to start. Up and Down choose one or two players, Q quits. The game loads all images, sounds, the font and the AI module at startup.
 
-## Tested
-
-Started `tanks.py` with Python 3.10 and pygame 2.6.1 on a machine without a screen or sound card (pygame's dummy video and audio drivers). It loads all images, sounds, the font and the AI module, and reaches the start menu without errors. I could not play a round there, so the gameplay and the AI agent are not verified.
-
-## Fixed
+## What changed
 
 The code loads files from `images/`, `sounds/`, `fonts/` and `levels/` and does `import ai`, but the repository had every file in one folder and the AI only as a notebook, so the game could not start. The files are now in the folders the code expects, and `tanks.py` and `ai.py` are added (exported from the notebooks).
 
