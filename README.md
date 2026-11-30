@@ -30,4 +30,4 @@ The code loads files from `images/`, `sounds/`, `fonts/` and `levels/` and does 
 
 ## License
 
-Unlicense. See `LICENSE`.
+MIT. See `LICENSE`.
