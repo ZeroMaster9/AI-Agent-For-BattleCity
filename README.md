@@ -4,18 +4,31 @@ A Python re-creation of the classic Battle City tank game in Jupyter notebooks, 
 
 ## Files
 
-| File | What it is |
+| Path | What it is |
 | --- | --- |
-| `tanks.ipynb` | The game: tanks, bricks, steel walls, sounds and sprites |
-| `ai.ipynb` | The AI agent that controls a tank |
-| `sprites.gif`, `*.png`, `*.ogg`, `prstart.ttf` | Sprites, level tiles, sound effects and the game font |
+| `tanks.py` | The game. Start it with `python tanks.py` |
+| `ai.py` | The AI agent. `tanks.py` imports it |
+| `tanks.ipynb`, `ai.ipynb` | The same code as notebooks |
+| `levels/` | The 35 levels, plus two extra level files (`2-1`, `2-2`) |
+| `images/`, `sounds/`, `fonts/` | Sprites, level tiles, sound effects and the game font |
 | `AI_ Project Proposal Guiding Template (Not video replacment).docx` | Project proposal |
 
 ## Run it
 
-1. Install Python 3.8 or later, Jupyter and the libraries the notebooks import (the game uses the standard library plus `ai.ipynb`).
-2. Clone the repository and keep all files in one folder, since the game loads its images and sounds from the working directory.
-3. Open `tanks.ipynb` and `ai.ipynb` and run the cells in order.
+```bash
+pip install pygame
+python tanks.py
+```
+
+Press Enter at the menu to start. Up and Down choose one or two players, Q quits.
+
+## Tested
+
+Started `tanks.py` with Python 3.10 and pygame 2.6.1 on a machine without a screen or sound card (pygame's dummy video and audio drivers). It loads all images, sounds, the font and the AI module, and reaches the start menu without errors. I could not play a round there, so the gameplay and the AI agent are not verified.
+
+## Fixed
+
+The code loads files from `images/`, `sounds/`, `fonts/` and `levels/` and does `import ai`, but the repository had every file in one folder and the AI only as a notebook, so the game could not start. The files are now in the folders the code expects, and `tanks.py` and `ai.py` are added (exported from the notebooks).
 
 ## License
 
